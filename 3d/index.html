@@ -16,6 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF671D'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='30' font-weight='bold' fill='%23fff'%3E3D%3C/text%3E%3C/svg%3E">
+<meta name="claude:search" content="e편한세상 분당 퍼스트빌리지 주택형별 3D 워크스루. 주택형(51A · 55A · 55B · 59A · 59T)이나 우리 집 동·호수를 골라 집 안을 걸어 다니며 옵션 금액, 가구 배치, 난간, 창밖 조망을 확인한다. 평면도와 메뉴가 얹힌 3D 실내 화면이고, 일부 주택형에는 AI로 연출한 실사 투어도 있다. 아파트 모델하우스 가상 투어, 평면도 워크스루.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -534,6 +535,42 @@ details.cat[open] > summary::before{ content:"\2212"; }
 @media (prefers-reduced-motion:reduce){ .real, .real-ph{ transition:none; } }
 /* 처음 화면의 주택형 카드: 실사 투어가 있는 주택형 표시 */
 .real-tag{ display:inline-block; margin-left:7px; padding:2px 7px 3px; border-radius:999px; background:var(--brand-soft); color:var(--brand-deep); font-size:11.5px; font-style:normal; font-weight:700; line-height:1.3; letter-spacing:0; vertical-align:middle; position:relative; top:-2px; }
+/* 창밖 조망 ① 처음 화면의 '우리 집' 줄: 동·호수를 골라 그 집 주택형으로 들어간다 */
+.uv-home{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; margin:0 0 14px; font-size:13px; font-weight:600; color:var(--ink-soft); }
+.uv-home select{ min-height:38px; max-width:100%; padding:0 10px; border:1px solid var(--line-2); border-radius:var(--r-sm); background:var(--panel); color:var(--ink); font:inherit; font-size:14px; font-weight:600; }
+.uv-home select:disabled{ opacity:.5; }
+.uv-home button{ min-height:38px; padding:0 14px; border:0; border-radius:var(--r-sm); background:var(--brand); color:#fff; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+.uv-home button:disabled{ background:var(--gray-soft); color:var(--ink-3); cursor:default; }
+.uv-home select:focus-visible, .uv-home button:focus-visible{ outline:3px solid var(--brand); outline-offset:2px; }
+.uv-home .qnote{ flex-basis:100%; font-weight:400; }
+/* ② 메뉴의 '창밖 조망' 창(가구 배치 창과 같은 틀) */
+.uv-step{ display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:8px; margin:2px 0 10px; }
+.uv-step button{ min-height:42px; padding:0 10px; border:1px solid var(--line-2); border-radius:var(--r-sm); background:var(--panel); color:var(--ink); font:inherit; font-size:13.5px; font-weight:600; white-space:nowrap; cursor:pointer; }
+.uv-step button:disabled{ opacity:.4; cursor:default; }
+.uv-step b{ min-width:4.2em; text-align:center; font-size:15px; font-weight:800; }
+.uv-acts{ display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 2px; }
+.uv-acts .mini{ flex:1 1 auto; min-height:42px; }
+.uv-acts .mini.go{ background:var(--brand); color:#fff; font-weight:700; }
+.uv-acts .mini:disabled{ opacity:.45; cursor:default; }
+.uv-step button:focus-visible, .uv-acts .mini:focus-visible{ outline:3px solid var(--brand); outline-offset:2px; }
+/* ③ 조망만 크게 보기: 방을 그리지 않고 조망 그림만 화면 가득. 다른 단추와 평면도는 잠시 감춘다 */
+.uvo{ position:absolute; inset:0; }
+.uvo[hidden]{ display:none; }
+.stage.uvo-on .tags, .stage.uvo-on .room, .stage.uvo-on .map, .stage.uvo-on .realtog, .stage.uvo-on .hint, .stage.uvo-on .stick, .stage.uvo-on .bar, .stage.uvo-on .dmenu{ display:none !important; }
+.uvo-pad{ position:absolute; inset:0; touch-action:none; cursor:grab; outline:none; }
+.uvo-pad:active{ cursor:grabbing; }
+.uvo-pad:focus-visible{ box-shadow:inset 0 0 0 3px var(--brand); }
+.uvo-top{ position:absolute; left:max(14px, env(safe-area-inset-left,0px)); top:14px; max-width:calc(100% - 28px); padding:9px 14px 10px; border-radius:var(--r); background:var(--chrome); color:var(--ink); box-shadow:var(--float); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); pointer-events:none; }
+.uvo-top b{ display:block; font-size:16px; font-weight:800; line-height:1.3; letter-spacing:-0.02em; }
+.uvo-top span{ display:block; margin-top:1px; font-size:12px; line-height:1.4; color:var(--ink-soft); }
+.uvo-load{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); margin:0; padding:9px 16px; border-radius:999px; background:var(--chrome); color:var(--ink); font-size:13.5px; font-weight:600; box-shadow:var(--float); pointer-events:none; }
+.uvo-load[hidden]{ display:none; }
+.uvo-bar{ position:absolute; left:50%; bottom:16px; transform:translateX(-50%); display:flex; gap:8px; max-width:calc(100% - 24px); }
+.uvo-bar button{ min-height:44px; padding:0 15px; border:0; border-radius:999px; background:var(--chrome); color:var(--ink); font:inherit; font-size:14px; font-weight:700; white-space:nowrap; box-shadow:var(--float); cursor:pointer; -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); }
+.uvo-bar button.x{ background:var(--brand); color:#fff; }
+.uvo-bar button:disabled{ color:var(--ink-3); cursor:default; }
+.uvo-bar button:focus-visible{ outline:3px solid var(--brand); outline-offset:2px; }
+@media (max-width:380px){ .uvo-bar{ gap:6px; } .uvo-bar button{ padding:0 12px; font-size:13.5px; } }
 </style>
 </head>
 <body>
@@ -559,6 +596,12 @@ details.cat[open] > summary::before{ content:"\2212"; }
       <ol class="real-list" id="realList" aria-label="실사 장면"></ol>
       <p class="real-tip"><span id="realTip">휴대폰을 가로로 돌리면 화면 가득 볼 수 있어요.</span><br>AI로 연출한 이미지라 실제와 다를 수 있어요.</p>
     </div>
+  </div>
+  <div class="uvo" id="uvo" hidden>
+    <div class="uvo-pad" id="uvoPad" tabindex="0" role="application" aria-label="창밖 조망. 화면을 끌거나 방향키로 둘러볼 수 있습니다. Esc를 누르면 방으로 돌아갑니다."></div>
+    <div class="uvo-top"><b id="uvoName"></b><span id="uvoSub"></span></div>
+    <p class="uvo-load" id="uvoLoad" hidden>조망을 불러오는 중…</p>
+    <div class="uvo-bar"><button type="button" id="uvoDn" aria-label="아래층 조망으로">▼ 아래층</button><button type="button" id="uvoUp" aria-label="위층 조망으로">▲ 위층</button><button type="button" class="x" id="uvoClose">방으로 돌아가기</button></div>
   </div>
   <p class="room" id="room" aria-live="polite"></p>
   <div class="map" id="map" role="group" aria-label="평면도. 방을 누르면 그 방으로 걸어갑니다."><canvas id="mapc"></canvas></div>
@@ -625,6 +668,20 @@ details.cat[open] > summary::before{ content:"\2212"; }
     </header>
     <div class="sheet-body" id="furnBody"></div>
   </section>
+  <section class="sheet furn" id="uv" aria-label="창밖 조망" hidden>
+    <header class="sheet-head">
+      <div><h2>창밖 조망</h2><p>우리 집 동·호수에서 보이는 단지 조망(3D)</p></div>
+      <button type="button" id="uvClose" aria-label="창밖 조망 닫기">×</button>
+    </header>
+    <div class="sheet-body" id="uvBody">
+      <div class="frow"><label for="uvDong">동</label><select id="uvDong"></select></div>
+      <div class="frow"><label for="uvHo">호수</label><select id="uvHo"></select></div>
+      <div class="uv-step" role="group" aria-label="층 바꾸기"><button type="button" id="uvDn" aria-label="아래층 조망으로">▼ 아래층</button><b id="uvNow" aria-live="polite">–</b><button type="button" id="uvUp" aria-label="위층 조망으로">▲ 위층</button></div>
+      <p class="fnote" id="uvInfo"></p>
+      <div class="uv-acts"><button type="button" class="mini go" id="uvGo" hidden></button><button type="button" class="mini" id="uvOnly">조망만 크게 보기</button><button type="button" class="mini" id="uvOff">기본 풍경으로</button></div>
+      <p class="fnote">단지 3D 모델로 만든 참고용 조망이에요. 실제 조망, 주변 건물, 나무와 다를 수 있어요. 뒤쪽 창에는 기본 풍경이 보여요.</p>
+    </div>
+  </section>
   <nav class="dmenu shut" id="dmenu" aria-label="메뉴">
     <button class="dm-head" id="dmHead" type="button" aria-expanded="false" aria-controls="dmList">
       <span class="dm-brand" id="dmBrand"><span class="dm-k"><span id="optType">59A</span> 옵션</span><b id="optTotal">0원</b></span>
@@ -639,6 +696,7 @@ details.cat[open] > summary::before{ content:"\2212"; }
       <li><button class="dm-row" id="furnBtn" type="button" aria-expanded="false" aria-controls="furn">가구 배치</button></li>
       <li><button class="dm-row" id="tour" type="button"><span id="tourText">자동 투어</span><svg viewBox="0 0 12 12" aria-hidden="true"><path id="tourIcon" d="M2 1l9 5-9 5z"/></svg></button></li>
       <li id="realRowLi" hidden><button class="dm-row" id="realRow" type="button"><span id="realRowText">실사 투어</span><span class="dm-badge">AI 연출</span></button></li>
+      <li><button class="dm-row" id="uvBtn" type="button" aria-expanded="false" aria-controls="uv">창밖 조망<span class="dm-badge" id="uvBadge">기본</span></button></li>
       <li><button class="dm-row" id="view" type="button">위에서 보기</button></li>
     </ul>
   </nav>
@@ -649,6 +707,7 @@ details.cat[open] > summary::before{ content:"\2212"; }
       <p class="lead">주택형을 고르면 3D 세대 안으로 들어가 걸어 다니며 옵션을 확인할 수 있어요.</p>
       <div class="help"><button type="button" id="howtoBtn" aria-label="3D 워크스루 소개와 사용법 보기"><i aria-hidden="true">?</i>사용법</button><span class="qnote">걷는 법과 메뉴 사용법을 볼 수 있어요.</span></div>
       <div class="lay" role="group" aria-label="배치"><span>배치</span><button type="button" data-m="0">기본형</button><button type="button" data-m="1">좌우 반전형</button><span class="qnote">같은 주택형이라도 세대에 따라 좌우가 뒤집힌 배치가 있어요.</span></div>
+      <div class="uv-home" role="group" aria-label="우리 집 동·호수로 들어가기"><span>우리 집</span><select id="uvLDong" aria-label="동"></select><select id="uvLHo" aria-label="호수"></select><button type="button" id="uvLGo" disabled>우리 집으로 입장</button><span class="qnote" id="uvLNote">동·호수를 고르면 그 집 주택형으로 들어가고, 창밖에 그 집에서 보이는 단지 조망(3D)이 나와요.</span></div>
       <div class="types" id="typeCards"></div>
       <div class="qual" role="group" aria-label="화질"><span>화질</span><button type="button" data-q="high">고화질</button><button type="button" data-q="std">표준</button><span class="qnote" id="qualNote"></span></div>
       <p class="note">3D로 만든 참고용 화면입니다. 실제 시공과 다를 수 있어요.</p>
@@ -669,6 +728,7 @@ details.cat[open] > summary::before{ content:"\2212"; }
         <li><b>가구 배치</b>침대·소파·TV를 크기별로 놓아 방 크기를 가늠해요.</li>
         <li><b>자동 투어 · 위에서 보기</b>집 전체를 자동으로 돌아보거나 위에서 내려다봐요.</li>
         <li><b>실사로 보기</b>51A · 59A · 59T는 같은 자리의 실사 화면(AI 연출)과 방으로 걸어 들어가는 영상을 볼 수 있어요.</li>
+        <li><b>창밖 조망</b>우리 집 동·호수를 고르면 그 집에서 보이는 단지 조망을 창밖에 3D로 보여 줘요.</li>
       </ul>
       <h2>사용법</h2>
       <ol class="gsteps">
@@ -684,7 +744,7 @@ details.cat[open] > summary::before{ content:"\2212"; }
           <p>문을 누르거나, 문 위에 뜨는 <b>문 닫기 · 문 열기</b> 단추를 눌러요. 59T는 거실문을 열고 테라스로 나갈 수 있어요.</p></li>
         <li><h3>왼쪽 위 메뉴 열기</h3>
           <p>방 이름 아래, 주택형과 옵션 금액이 적힌 단추를 누르면 메뉴가 펼쳐져요.</p>
-          <p><b>옵션 계산기 · 주택형 선택 · 난간(철제 / 유리) · 가구 배치 · 자동 투어 · 위에서 보기</b>가 들어 있어요. 51A · 59A · 59T에는 <b>실사 투어</b>도 있어요.</p></li>
+          <p><b>옵션 계산기 · 주택형 선택 · 난간(철제 / 유리) · 가구 배치 · 자동 투어 · 위에서 보기</b>가 들어 있어요. 51A · 59A · 59T에는 <b>실사 투어</b>도 있어요. <b>창밖 조망</b>에서는 우리 집 동·호수의 조망을 골라요.</p></li>
         <li><h3>옵션 계산기</h3>
           <p>옵션을 체크하면 총 선택금액이 계산되고 3D에도 반영돼요. <b>3D로 보기</b>를 누르면 그 품목이 보이는 자리로 옮겨 가요.</p>
           <p>택1 묶음은 하나를 고르면 같은 묶음의 다른 선택이 풀려요. 조건이 붙은 옵션은 아래 <b>점검사항</b>을 확인해 주세요.</p>
@@ -699,11 +759,16 @@ details.cat[open] > summary::before{ content:"\2212"; }
           <p>평면도 아래 <b>3D · 실사</b> 단추에서 <b>실사</b>를 누르면 서 있는 방이 실사 화면으로 바뀌어요. 메뉴의 <b>실사 투어</b>로도 들어갈 수 있어요.</p>
           <p>평면도의 방이나 아래 장면 사진을 누르면 그 방까지 걸어 들어가는 영상이 나와요. <b>한 번에 둘러보기</b>는 모든 장면을 차례로 보여 줘요.</p>
           <p><b>여기서 3D로</b>나 <b>3D</b> 단추를 누르면 보던 자리 그대로 3D로 돌아와, 옵션과 가구를 바꿔 볼 수 있어요.</p></li>
+        <li><h3>창밖 조망 (우리 집 동·호수)</h3>
+          <p>처음 화면의 <b>우리 집</b>에서 동과 호수를 고르고 <b>우리 집으로 입장</b>을 누르면, 그 집 주택형으로 들어가고 앞쪽 창밖에 그 집에서 보이는 단지 조망이 나와요.</p>
+          <p>메뉴의 <b>창밖 조망</b>에서 동·호수나 층을 바꿀 수 있어요. <b>조망만 크게 보기</b>는 방을 빼고 조망만 화면 가득 보여 줘요. 끌어서 좌우와 위아래로 둘러보세요.</p>
+          <p>55B는 배치(기본형 · 좌우 반전형)에 따라 거실과 침실이 보는 방향이 서로 바뀌어요. 테라스하우스(59T)의 조망은 조망만 크게 보기에서 볼 수 있어요.</p></li>
       </ol>
       <h2>알아두기</h2>
       <ul class="gnotes">
         <li>3D로 만든 참고용 화면이에요. 실제 시공과 다를 수 있고, 치수에는 조금씩 오차가 있을 수 있어요.</li>
         <li>실사 화면은 풀옵션을 기준으로 AI가 연출한 이미지예요. 내가 고른 옵션과 상관없이 같은 화면이 나오고, 실제 마감이나 가구, 조명과 다를 수 있어요.</li>
+        <li>창밖 조망은 단지 3D 모델로 만든 참고용이에요. 실제 조망이나 주변 건물, 나무와 다를 수 있고, 뒤쪽 창에는 기본 풍경이 보여요.</li>
         <li>옵션 계산 결과도 참고용이에요. 실제 계약 전 공식 공고문과 계약서를 확인해 주세요.</li>
         <li>고른 옵션과 가구는 이 기기에 저장돼 다음에 열어도 이어서 볼 수 있어요. 기기나 브라우저 설정에 따라 저장되지 않을 수도 있어요.</li>
       </ul>
@@ -1421,7 +1486,7 @@ const VIEW = { 101:[250,322,180,24],
   39:[246,121,100,-6], 40:[205,128,0,-38], 41:[247,121,104,-30], 42:[247,121,104,-30], 43:[247,121,104,-30], 44:[142,290,-90,0],
   45:[215,117,197,-24], 46:[215,117,197,-24], 47:[215,117,197,-24], 48:[200,205,90,-8], 49:[200,205,90,-8]
 };
-const calc = { type:PLAN_TYPE, selectedByType:{}, search:'', category:'', hideUnavailable:true, collapsed:new Set(), mirror:false, rail:'steel', furn:{} };   // mirror: 좌우 반전형으로 보기
+const calc = { type:PLAN_TYPE, selectedByType:{}, search:'', category:'', hideUnavailable:true, collapsed:new Set(), mirror:false, rail:'steel', furn:{}, unit:null };   // mirror: 좌우 반전형으로 보기
 let OPT = new Set(), INF = new Set(), WIDE = false, LAMPS_NOW = LAMPS, MAPFIX = [], WALLS_NOW = WALLS, WIN_NOW = WINDOWS;
 const CLOSED = new Set();        // 닫아 둔 방문 번호(DOORS의 0~4: 침실1·2·3, 욕실1·2)
 let TD = null, TDR = null, TOPEN = false, tdTold = false;   // 테라스 문(WINDOWS에서 door가 붙은 창)과 그 자리, 열림 여부, 안내를 했는지
@@ -2620,7 +2685,7 @@ void main(){
   gl_FragColor = vec4(c, al);
 }`;
 const SKY_VS = `attribute vec2 aP; varying vec2 vP; void main(){ vP=aP; gl_Position=vec4(aP,0.0,1.0); }`;
-const SKY_FS = PREC + `varying vec2 vP; uniform vec3 uF; uniform vec3 uR; uniform vec3 uU; uniform vec2 uTan; uniform float uNat; uniform sampler2D uPan;
+const SKY_FS = PREC + `varying vec2 vP; uniform vec3 uF; uniform vec3 uR; uniform vec3 uU; uniform vec2 uTan; uniform float uNat; uniform sampler2D uPan; uniform vec4 uOut; uniform sampler2D uOutTex;
 float hash(float x){ return fract(sin(x*127.1) * 43758.5453); }
 void main(){
   vec3 d = normalize(uF + uR*(vP.x*uTan.x) + uU*(vP.y*uTan.y));
@@ -2643,6 +2708,16 @@ void main(){
     c = mix(c, mix(vec3(0.72,0.80,0.86), vec3(0.58,0.69,0.79), clamp(h / r1, 0.0, 1.0)), smoothstep(r1 + 0.003, r1 - 0.003, h));
     c = mix(c, mix(vec3(0.56,0.68,0.62), vec3(0.40,0.56,0.45), clamp(h / r2, 0.0, 1.0)), smoothstep(r2 + 0.003, r2 - 0.003, h));
     c = mix(c, vec3(0.38,0.52,0.32), smoothstep(0.004, -0.004, h));
+  }
+  if (uOut.x != 0.0) {                               // 창밖 조망(동·호수를 골랐을 때): 그 집에서 본 단지 파노라마. 가로 162°(앞 창 정면이 가운데, 모서리 세대는 두 면의 가운데), 세로 +42°~-66°
+    vec2 C = uOut.y > 0.5 ? vec2(-0.70710678, 0.70710678) : vec2(0.0, 1.0);
+    float fc = d.x*C.x + d.z*C.y, fr = d.z*C.x - d.x*C.y;
+    float w = (uOut.y > 0.5 || uOut.z > 0.5) ? 1.0 : smoothstep(0.0, 0.10, fc);      // 한 면만 트인 집의 뒤쪽 반은 기본 풍경 그대로
+    if (w > 0.0) {
+      float t = uOut.x * atan(fr, fc) / 2.82743339 + 0.5;                             // 그림 밖(81° 너머)은 거울처럼 되접어 이어 붙인다
+      float pv = clamp((0.73303829 - asin(clamp(h, -1.0, 1.0))) / 1.88495559, 0.002, 0.998);
+      c = mix(c, texture2D(uOutTex, vec2(1.0 - abs(1.0 - mod(t, 2.0)), pv)).rgb, w);
+    }
   }
   gl_FragColor = vec4(c, 1.0);
 }`;
@@ -3051,15 +3126,17 @@ let paper = [0.96, 0.96, 0.95], vw = 1, vh = 1, dirty = true, showCeil = true;
 function draw() {
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.clearColor(paper[0], paper[1], paper[2], 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  const asp = canvas.width / canvas.height, fy = cam.fov * Math.PI / 180, b = basis(cam.yaw, cam.pitch), ty = Math.tan(fy / 2);
-  if (showCeil) {
+  const vo = VIEWS && VIEWS.only();      // 조망만 크게 보기: 방은 그리지 않고 조망 그림만 그린다
+  const asp = canvas.width / canvas.height, fy = (vo ? vo.fov : cam.fov) * Math.PI / 180, b = vo ? basis(vo.yaw, vo.pitch) : basis(cam.yaw, cam.pitch), ty = Math.tan(fy / 2);
+  if (showCeil || vo) {
     gl.useProgram(PS.p); gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.CULL_FACE);
     gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf); gl.enableVertexAttribArray(0); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.disableVertexAttribArray(3);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    gl.uniform3fv(PS.u.uF, b.f); gl.uniform3fv(PS.u.uR, b.r); gl.uniform3fv(PS.u.uU, b.u); gl.uniform2f(PS.u.uTan, (calc.mirror ? -1 : 1) * ty * asp, ty); gl.uniform1f(PS.u.uNat, PLAN.nature ? 1 : 2);
+    gl.uniform3fv(PS.u.uF, b.f); gl.uniform3fv(PS.u.uR, b.r); gl.uniform3fv(PS.u.uU, b.u); gl.uniform2f(PS.u.uTan, (calc.mirror && !vo ? -1 : 1) * ty * asp, ty); gl.uniform1f(PS.u.uNat, PLAN.nature ? 1 : 2); if (VIEWS) VIEWS.bind(PS, !!vo);
     if (!PLAN.nature) { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, TEX.pano); gl.uniform1i(PS.u.uPan, 3); gl.activeTexture(gl.TEXTURE0); }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  if (vo) return;
   gl.useProgram(P.p); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.enable(gl.CULL_FACE); gl.cullFace(gl.BACK);
   const prj = persp(fy, asp, cam.near, cam.far); if (calc.mirror) prj[0] = -prj[0];          // 좌우 반전형: 투영에서 가로를 뒤집고, 뒤집힌 면 방향에 맞춰 앞면 기준도 바꾼다
   gl.frontFace(calc.mirror ? gl.CW : gl.CCW);
@@ -3376,6 +3453,7 @@ function syncUI() {
   hintEl.textContent = t; hintEl.classList.toggle('off', touring || hintSeen[mode]);
   if (dm) dm.tourMode(touring);
   if (REAL) REAL.sync();
+  if (VIEWS) VIEWS.sync();
   dirty = true;
 }
 function refreshTheme() { paper = hexRGB(cssVar('--paper') || '#f4f4f1'); mapBase = null; dirty = true; if (!landingEl.hidden) drawThumbs(); }
@@ -3401,7 +3479,7 @@ const selArr = t => { const a = calc.selectedByType[t]; return Array.isArray(a) 
 function getPrice(o, t) { const v = o.prices[t || calc.type]; return typeof v === 'number' ? v : null; }
 function selectedSet() { return new Set(selArr(calc.type).map(Number)); }
 function setSelectedSet(s) { calc.selectedByType[calc.type] = Array.from(s).sort((a, b) => a - b); }
-function saveCalc() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ type:calc.type, selectedByType:calc.selectedByType, hideUnavailable:calc.hideUnavailable, mirror:calc.mirror, rail:calc.rail, furn:calc.furn })); } catch (err) { /* 저장이 막힌 곳에서는 이번 방문 동안만 유지 */ } }
+function saveCalc() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ type:calc.type, selectedByType:calc.selectedByType, hideUnavailable:calc.hideUnavailable, mirror:calc.mirror, rail:calc.rail, furn:calc.furn, unit:calc.unit })); } catch (err) { /* 저장이 막힌 곳에서는 이번 방문 동안만 유지 */ } }
 // 주소의 #sel-59A-1-9-21 꼴에서 주택형과 선택 옵션을 읽는다(공유 링크). 끝에 -m이 붙으면 좌우 반전형
 function readHash() {
   const m = /^#sel-(\d\d[A-Z])((?:-\d+)*)(-m)?$/.exec(location.hash || ''); if (!m || HOUSE_TYPES.indexOf(m[1]) < 0) return false;
@@ -3417,6 +3495,7 @@ function loadCalc() {
     if (typeof s.mirror === 'boolean') calc.mirror = s.mirror;
     if (s.rail === 'steel' || s.rail === 'glass') calc.rail = s.rail;
     if (s.furn && typeof s.furn === 'object' && !Array.isArray(s.furn)) calc.furn = s.furn;
+    if (s.unit && typeof s.unit === 'object' && typeof s.unit.d === 'string' && Number.isFinite(s.unit.h)) calc.unit = { d:s.unit.d, h:s.unit.h };
   } catch (err) { /* 손상된 저장값은 무시하고 기본값으로 시작 */ }
   readHash();
 }
@@ -3609,6 +3688,7 @@ function viewOption(id) {
   if (mode === 'over') { go(); mode = 'walk'; syncUI(); fly(walkPose()); } else blink(() => { go(); setCam(walkPose()); syncUI(); });
 }
 function setSheet(open) {
+  if (open && VIEWS) VIEWS.panel(false);
   if (open && !furnEl.hidden) setFurn(false);
   E.sheet.hidden = !open; stage.classList.toggle('has-sheet', open); E.optBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) { renderCalc(); E.sheetClose.focus({ preventScroll:true }); } else dmFocus(E.optBtn);
@@ -3666,6 +3746,7 @@ function viewFurn(key) {
   blink(() => { walk.x = best.x; walk.z = best.z; walk.yaw = Math.atan2(c.x - best.x, -(c.z - best.z)); walk.pitch = tv ? -0.03 : -0.3; walk.fy = floorY(best.x, best.z); padLevel = false; setCam(walkPose()); syncUI(); });
 }
 function setFurn(open) {
+  if (open && VIEWS) VIEWS.panel(false);
   if (open && !E.sheet.hidden) setSheet(false);
   furnEl.hidden = !open; stage.classList.toggle('has-sheet', open); stage.classList.toggle('has-furn', open); furnBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) { renderFurn(); $('furnClose').focus({ preventScroll:true }); } else dmFocus(furnBtn);
@@ -3756,6 +3837,7 @@ $('typeCards').addEventListener('click', e => { const b = e.target.closest('.typ
   b.querySelector('em').textContent = '세대를 짓는 중…'; setTimeout(() => { enterType(b.dataset.type); b.querySelector('em').textContent = '입장하기 →'; }, 30); });
 function showLanding() {
   if (REAL) REAL.exit(true);
+  if (VIEWS) VIEWS.leave();
   auto = null; for (const k in keys) keys[k] = false; if (!E.sheet.hidden) setSheet(false); if (!furnEl.hidden) setFurn(false); if (dm) dm.set(false, true);
   drawThumbs(); syncQual(); syncUI(); landingEl.hidden = false; landingEl.scrollTop = 0;
   const b = landingEl.querySelector('.type.is-last') || landingEl.querySelector('.type'); if (b) b.focus({ preventScroll:true });
@@ -3787,6 +3869,7 @@ $('railSel').addEventListener('click', e => { const b = e.target.closest('button
    움직임을 줄이도록 설정한 기기에서는 스프링 없이 바로 바뀐다.
    자동 투어 중에는 접힌 단추가 '투어 멈춤' 단추가 되고(폭은 같은 스프링으로 맞춰진다), 누르면 투어를 멈춘다 */
 var REAL = null;      // 실사 보기(아래 9번에서 만든다)
+var VIEWS = null;     // 창밖 조망(아래 10번에서 만든다)
 var dm = null, dmAte = null;      // dmAte: 메뉴 밖(3D 화면)을 눌러 메뉴를 닫은 손가락. 그 누름은 문을 여닫거나 바닥을 고르지 않는다
 (() => {
   const el = $('dmenu'), head = $('dmHead'), brand = $('dmBrand'), list = $('dmList'), tog = el.querySelector('.dm-tog'), b1 = tog.children[0], b2 = tog.children[1];
@@ -4215,6 +4298,152 @@ try { REAL = (() => {
     api:{ enter, exit, go, tour:toggleTour, has, types:Object.keys(DATA), state() { return { on, type:typ, cur, phase, tour, prog, photoKey, layout, hide:realHide, fov:realFov, seen:Array.from(seen), t:V ? V.currentTime : 0, shown:tog.classList.contains('show') }; } } };
 })(); } catch (err) { REAL = null; console.error(err); }      // 실사 보기를 만들지 못해도 3D는 그대로 쓴다
 
+/* =====================================================================
+   10. 창밖 조망 — 동·호수를 고르면 그 집 창밖을 단지 3D 모델에서 뽑은 조망 그림(가로 162° × 세로 108°)으로 바꾼다
+   그림은 동마다 (호 라인, 층) 순서로 네 장씩 한 파일에 묶여 있고(views/동/번호.webp), 고른 집의 한 칸만 잘라 올린다.
+   동·호수를 고르지 않으면 지금까지와 똑같이 기본 풍경이 보인다. 뒤쪽 창은 늘 기본 풍경이다.
+   59T(테라스하우스)는 창밖에 냇가 풍경이 3D로 지어져 있어 그대로 두고, '조망만 크게 보기'에서 그 집 조망을 보여 준다.
+   ===================================================================== */
+try { VIEWS = (() => {
+  const IDX = {"tile":[2000,1333],"cell":[2000,1344],"per":4,"yaw":162,"top":42,"bot":-66,"b":{"101":[[1,"55A",2,17,0],[2,"55B",2,17,1],[3,"55A",2,24,0],[4,"55A",2,24,0]],"102":[[1,"55A",2,24,0],[2,"55B",2,24,1],[3,"55A",2,24,0],[4,"59A",2,22,0],[5,"59A",2,22,0]],"103":[[1,"55A",1,25,0],[2,"55B",1,25,1],[3,"55A",2,25,0],[4,"59A",1,24,0],[5,"59A",1,24,0]],"104":[[1,"51A",2,24,0],[2,"51A",2,24,0],[3,"55B",2,24,1],[4,"55A",2,24,0],[5,"59A",2,24,0],[6,"59A",4,24,0]],"105":[[1,"51A",2,25,0],[2,"51A",2,25,0],[3,"55B",2,25,1],[4,"55A",1,25,0],[5,"51A",1,25,0],[6,"51A",1,25,0]],"106":[[1,"55A",1,24,0],[2,"55B",2,24,1],[3,"55A",2,24,0],[4,"59A",2,22,0],[5,"59A",2,19,0]],"107":[[1,"51A",1,23,0],[2,"51A",1,23,0],[3,"55B",1,25,1],[4,"55A",2,25,0]],"108":[[1,"51A",1,20,0],[2,"51A",1,20,0],[3,"55B",1,25,1],[4,"55A",2,25,0]],"109":[[1,"51A",2,25,0],[2,"51A",2,25,0],[3,"55B",2,21,1],[4,"55A",2,21,0],[5,"59A",1,19,0],[6,"59A",1,19,0]],"110":[[1,"55A",1,25,0],[2,"55A",1,25,0],[3,"55B",1,25,1],[4,"55A",2,25,0],[5,"59A",1,22,0],[6,"59A",1,22,0]],"111":[[1,"51A",1,18,0],[2,"51A",1,25,0],[3,"55A",2,25,0],[4,"55B",1,25,1],[5,"51A",1,25,0],[6,"51A",2,18,0]],"112":[[1,"55A",1,25,0],[2,"55A",1,25,0],[3,"51A",1,25,0],[4,"51A",1,25,0]],"T201":[[1,"59T",1,1,0],[2,"59T",1,1,0]],"T202":[[1,"59T",1,1,0],[2,"59T",1,1,0],[3,"59T",1,1,0],[4,"59T",1,1,0]],"T203":[[1,"59T",1,2,0],[2,"59T",1,2,0]]}}, B = IDX.b, TW = IDX.tile[0], TH = IDX.tile[1], CH = IDX.cell[1], PER = IDX.per, HALF = IDX.yaw / 2, PT = IDX.top, PB = IDX.bot;
+  const dongs = Object.keys(B);
+  // 동과 호수(층×100 + 호 라인)로 그 집의 정보를 찾는다. 없는 집이면 null. seq는 그 동에서 몇 번째 그림인지
+  const unit = (d, h) => { const ls = B[d]; h = +h; if (!ls || !(h > 0)) return null; const fl = Math.floor(h / 100), ln = h % 100; let seq = 0;
+    for (const L of ls) { if (L[0] === ln) return fl < L[2] || fl > L[3] ? null : { d, h, line:ln, floor:fl, type:L[1], lo:L[2], top:L[3], corner:!!L[4], seq:seq + fl - L[2], key:d + '-' + h }; seq += L[3] - L[2] + 1; }
+    return null; };
+  const hoList = d => { const out = []; for (const L of B[d] || []) for (let f = L[2]; f <= L[3]; f++) out.push({ h:f * 100 + L[0], type:L[1] }); return out.sort((a, b) => a.h - b.h); };
+  const name = u => u.d + '동 ' + u.h + '호';
+  const cur = () => calc.unit ? unit(calc.unit.d, calc.unit.h) : null;                                          // 고른 집(없으면 null)
+  const active = () => { const u = cur(); return u && u.type === PLAN_NAME && PLANS[u.type] ? u : null; };      // 지금 보는 도면이 그 집의 주택형일 때만 창밖에 쓴다
+
+  /* ---------- 조망 그림: 한 번에 한 집 것만 그래픽 메모리에 둔다 ---------- */
+  const vo = { on:false, a:0, p:-8 };                 // 조망만 크게 보기: 그림 가운데에서 오른쪽으로 a도, 위로 p도
+  let tex = null, texU = null, wantKey = '', failKey = '', sheet = null, cv = null;
+  const need = () => vo.on ? cur() : (PLAN.nature ? null : active());
+  function sheetOf(u) { const k = Math.floor(u.seq / PER), s = u.seq % PER; return { url:'views/' + u.d + '/' + (k < 10 ? '0' : '') + k + '.webp', sx:(s % 2) * TW, sy:Math.floor(s / 2) * CH }; }
+  function getSheet(url) { if (sheet && sheet.url === url) return sheet.p;      // 바로 앞에 읽은 묶음은 들고 있는다(위아래 층은 대개 같은 묶음)
+    const p = new Promise((ok, no) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = () => no(new Error('조망 그림을 읽지 못함: ' + url)); im.src = url; });
+    sheet = { url, p }; return p; }
+  function put() {
+    if (!cv || lost) return false;
+    if (!tex) tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, cv);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.activeTexture(gl.TEXTURE0); return true;
+  }
+  function ensure() {
+    const u = need(); if (!u || !P || lost || (texU && texU.key === u.key) || u.key === wantKey || u.key === failKey) return;
+    const s = sheetOf(u), key = u.key; wantKey = key;
+    getSheet(s.url).then(im => { if (wantKey !== key) return;
+      const k = Math.min(1, gl.getParameter(gl.MAX_TEXTURE_SIZE) / TW); if (!cv) cv = document.createElement('canvas'); cv.width = Math.round(TW * k); cv.height = Math.round(TH * k);
+      cv.getContext('2d').drawImage(im, s.sx, s.sy, TW, TH, 0, 0, cv.width, cv.height);
+      wantKey = ''; if (put()) texU = u; dirty = true; paint(); })
+    .catch(err => { if (sheet && sheet.url === s.url) sheet = null; if (wantKey !== key) return; wantKey = ''; failKey = key; console.error(err); toast('조망 그림을 불러오지 못했어요. 잠시 뒤 다시 골라 주세요.'); paint(); });
+  }
+  // 하늘을 그리기 직전에: 조망 그림과, 그림을 어느 쪽에 어떻게 붙일지(좌우 반전형이면 뒤집힌 화면에서도 바깥은 그대로 보이게 반대로 감는다)
+  function bind(PS, v) {
+    const on = !!(need() && tex && texU);
+    gl.uniform4f(PS.u.uOut, on ? (calc.mirror && !v ? -1 : 1) : 0, on && texU.corner ? 1 : 0, v ? 1 : 0, 0);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, on ? tex : TEX.white); gl.uniform1i(PS.u.uOutTex, 4); gl.activeTexture(gl.TEXTURE0);
+  }
+  canvas.addEventListener('webglcontextrestored', () => { tex = null; const u = texU; texU = null;
+    setTimeout(() => { const n = need(); if (u && n && n.key === u.key && put()) { texU = u; dirty = true; } else ensure(); }, 0); });
+
+  /* ---------- 고르기 ---------- */
+  function pick(u) {      // u: 집 정보, 또는 null(기본 풍경으로)
+    calc.unit = u ? { d:u.d, h:u.h } : null; failKey = ''; saveCalc();
+    if (u && !vo.on && u.type !== PLAN_NAME && PLANS[u.type]) { enterType(u.type); toast(name(u) + ' · ' + u.type + ' 주택형으로 바꿨어요'); }
+    else { syncUI(); if (!vo.on) toast(u ? name(u) + ' 조망으로 바꿨어요' : '기본 풍경으로 바꿨어요'); }
+  }
+  function step(k) { const u = cur(); if (!u) return; const n = unit(u.d, (u.floor + k) * 100 + u.line); if (n) pick(n); }
+  const optD = (sel, d) => { sel.innerHTML = '<option value="">동 선택</option>' + dongs.map(x => '<option value="' + x + '"' + (x === d ? ' selected' : '') + '>' + x + '동</option>').join(''); };
+  const optH = (sel, d, h) => { sel.innerHTML = '<option value="">호수 선택</option>' + (d ? hoList(d) : []).map(x => '<option value="' + x.h + '"' + (x.h === h ? ' selected' : '') + '>' + x.h + '호 · ' + x.type + '</option>').join(''); sel.disabled = !d; };
+  // 동·호수 고르는 칸 한 쌍. 고른 집이 바뀌었을 때만 칸을 그 집에 맞춘다(동만 고르고 호수를 아직 안 고른 동안은 건드리지 않는다)
+  function pair(dSel, hSel, onPick) {
+    let shown = null; optD(dSel, ''); optH(hSel, '', 0);
+    dSel.addEventListener('change', () => { optH(hSel, dSel.value, 0); onPick(null); });
+    hSel.addEventListener('change', () => onPick(unit(dSel.value, hSel.value)));
+    return { sync(u) { const k = u ? u.key : ''; if (k === shown) return; shown = k; dSel.value = u ? u.d : ''; optH(hSel, u ? u.d : '', u ? u.h : 0); }, value() { return unit(dSel.value, hSel.value); }, touch() { shown = null; } };
+  }
+
+  /* ---------- 처음 화면: 우리 집 동·호수로 들어가기 ---------- */
+  const lGo = $('uvLGo'), lNote = $('uvLNote'), L_NOTE = lNote.textContent;
+  const lPair = pair($('uvLDong'), $('uvLHo'), u => { lGo.disabled = !u; lNote.textContent = u ? u.type + ' · ' + u.floor + '층 집이에요. 들어가면 창밖에 이 집의 조망이 보여요.' : L_NOTE; });
+  lGo.addEventListener('click', () => { const u = lPair.value(); if (!u || !PLANS[u.type]) return;
+    calc.unit = { d:u.d, h:u.h }; failKey = ''; lGo.textContent = '세대를 짓는 중…'; setTimeout(() => { enterType(u.type); lGo.textContent = '우리 집으로 입장';
+      toast(name(u) + ' · ' + u.type + (PLAN.nature ? ' 주택형이에요. 이 집의 조망은 메뉴의 창밖 조망에서 볼 수 있어요' : ' 주택형이에요. 앞쪽 창밖에 이 집의 조망이 보여요')); }, 30); });
+
+  /* ---------- 메뉴의 '창밖 조망' 창 ---------- */
+  const el = $('uv'), btn = $('uvBtn'), badge = $('uvBadge'), info = $('uvInfo'), now = $('uvNow'), up = $('uvUp'), dn = $('uvDn'), onlyBtn = $('uvOnly'), offBtn = $('uvOff'), goBtn = $('uvGo');
+  const pPair = pair($('uvDong'), $('uvHo'), u => { if (u) pick(u); });
+  function panel(open) {
+    open = !!open; if (open === !el.hidden) return;
+    if (open) { if (!E.sheet.hidden) setSheet(false); if (!furnEl.hidden) setFurn(false); }
+    el.hidden = !open; stage.classList.toggle('has-sheet', open); stage.classList.toggle('has-furn', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { pPair.touch(); paint(); stage.style.setProperty('--furn-h', el.offsetHeight + 'px'); $('uvClose').focus({ preventScroll:true }); } else dmFocus(btn);
+    resize(); dirty = true;
+  }
+  btn.addEventListener('click', () => { if (REAL) REAL.exit(true); }, true);      // 창밖 조망은 3D에서 본다(실사 보기 중이면 3D로 돌아온다)
+  if ($('realRow')) $('realRow').addEventListener('click', () => panel(false), true);
+  btn.addEventListener('click', () => panel(el.hidden)); $('uvClose').addEventListener('click', () => panel(false));
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' && !el.hidden) panel(false); });
+  up.addEventListener('click', () => step(1)); dn.addEventListener('click', () => step(-1));
+  offBtn.addEventListener('click', () => pick(null)); onlyBtn.addEventListener('click', () => setOnly(true));
+  goBtn.addEventListener('click', () => { const u = cur(); if (u && PLANS[u.type]) { enterType(u.type); toast(name(u) + ' · ' + u.type + ' 주택형으로 들어왔어요'); } });
+
+  /* ---------- 조망만 크게 보기: 방을 그리지 않고 조망 그림만 화면 가득. 끌거나 방향키로 둘러본다 ---------- */
+  const ov = $('uvo'), pad = $('uvoPad'), oName = $('uvoName'), oSub = $('uvoSub'), oUp = $('uvoUp'), oDn = $('uvoDn'), oLoad = $('uvoLoad');
+  function lim() { const f = walkFov(), hf = 2 * Math.atan(Math.tan(f * Math.PI / 360) * vw / vh) * 180 / Math.PI, am = Math.max(0, HALF - hf / 2), p0 = PB + f / 2, p1 = PT - f / 2;
+    vo.a = clamp(vo.a, -am, am); vo.p = p0 > p1 ? (PT + PB) / 2 : clamp(vo.p, p0, p1); return f; }
+  // 그리는 쪽에서 부른다: 조망만 보는 중이면 카메라 방향(그림 가운데는 앞 창 정면, 모서리 세대는 두 면의 가운데)
+  function only() { if (!vo.on) return null; const f = lim(), u = cur(); return { fov:f, yaw:((u && u.corner ? 225 : 180) + vo.a) * Math.PI / 180, pitch:vo.p * Math.PI / 180 }; }
+  function setOnly(on) {
+    on = !!on && !!cur() && landingEl.hidden; if (on === vo.on) return;
+    if (on) { if (REAL) REAL.exit(true); if (auto) stopAuto(); if (!E.sheet.hidden) setSheet(false); if (!furnEl.hidden) setFurn(false); panel(false); if (dm) dm.set(false, true);
+      if (mode !== 'walk') { mode = 'walk'; setCam(walkPose()); }
+      vo.a = 0; vo.p = -8; failKey = ''; }
+    vo.on = on; ov.hidden = !on; stage.classList.toggle('uvo-on', on); for (const k in keys) keys[k] = false; drag = null;
+    resize(); syncUI(); (on ? pad : canvas).focus({ preventScroll:true });
+  }
+  let drag = null;
+  pad.addEventListener('pointerdown', e => { try { pad.setPointerCapture(e.pointerId); } catch (err) { /* 잡지 못해도 끌 수는 있다 */ } drag = { id:e.pointerId, x:e.clientX, y:e.clientY }; });
+  pad.addEventListener('pointermove', e => { if (!drag || e.pointerId !== drag.id) return; const k = 0.0052 * (walkFov() / 75) * 180 / Math.PI;
+    vo.a -= (e.clientX - drag.x) * k; vo.p += (e.clientY - drag.y) * k; drag.x = e.clientX; drag.y = e.clientY; lim(); dirty = true; });
+  const dragEnd = e => { if (drag && e.pointerId === drag.id) drag = null; }; pad.addEventListener('pointerup', dragEnd); pad.addEventListener('pointercancel', dragEnd);
+  window.addEventListener('keydown', e => {      // 조망만 보는 동안에는 걷는 키로 둘러본다. Esc는 방으로 돌아가기
+    if (!vo.on || e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    if (k === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); setOnly(false); return; }
+    const d = { ArrowLeft:[-1, 0], a:[-1, 0], ArrowRight:[1, 0], d:[1, 0], ArrowUp:[0, 1], w:[0, 1], ArrowDown:[0, -1], s:[0, -1] }[k];
+    if (d) { vo.a += d[0] * 5; vo.p += d[1] * 4; lim(); dirty = true; }
+    else if (k === ' ' ? !!(e.target.closest && e.target.closest('button')) : ['q', 'e', 'Shift'].indexOf(k) < 0) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+  }, true);
+  oUp.addEventListener('click', () => step(1)); oDn.addEventListener('click', () => step(-1)); $('uvoClose').addEventListener('click', () => setOnly(false));
+
+  /* ---------- 글자와 단추를 지금 상태에 맞춘다 ---------- */
+  function paint() {
+    const u = cur(), a = active(), b = a ? name(a) : '기본'; if (badge.textContent !== b) { badge.textContent = b; dmFit(); }
+    lPair.sync(u); if (u && lPair.value()) { lGo.disabled = false; } else if (!lPair.value()) lGo.disabled = true;
+    if (!el.hidden) { pPair.sync(u);
+      now.textContent = u ? u.floor + '층' : '–'; up.disabled = !u || u.floor >= u.top; dn.disabled = !u || u.floor <= u.lo; onlyBtn.disabled = offBtn.disabled = !u; goBtn.hidden = !u || !!a || !PLANS[u.type];
+      if (u && goBtn.hidden === false) goBtn.textContent = u.type + ' 주택형으로 들어가기';
+      info.textContent = !u ? '동과 호수를 고르면 창밖이 그 집에서 보이는 단지 조망으로 바뀌어요.'
+        : !a ? '지금 둘러보는 주택형은 ' + PLAN_NAME + '이고, ' + name(u) + '는 ' + u.type + ' 주택형이에요. 주택형이 달라 창밖에는 기본 풍경이 보여요.'
+        : PLAN.nature ? name(u) + ' · ' + u.type + '. 테라스하우스는 창밖의 냇가 풍경을 그대로 두었어요. 이 집의 조망은 아래 \'조망만 크게 보기\'로 볼 수 있어요.'
+        : name(u) + ' · ' + u.type + ' · ' + u.floor + '층' + (u.corner ? '. 55B는 배치(기본형 · 좌우 반전형)에 따라 거실과 침실이 보는 방향이 서로 바뀌어요. 처음 화면에서 우리 집 배치를 골라 주세요.' : '. 앞쪽 창에 이 집의 조망이 보여요.'); }
+    if (vo.on) { oName.textContent = u ? name(u) : ''; oSub.textContent = u ? u.floor + '층 · ' + u.type + ' · 단지 3D 모델로 만든 참고용 조망' : '';
+      oUp.disabled = !u || u.floor >= u.top; oDn.disabled = !u || u.floor <= u.lo; oLoad.hidden = !(u && (!texU || texU.key !== u.key) && u.key !== failKey); }
+  }
+  function sync() { if (vo.on && (!cur() || !landingEl.hidden)) { vo.on = false; ov.hidden = true; stage.classList.remove('uvo-on'); } ensure(); paint(); }
+  function leave() { if (vo.on) { vo.on = false; ov.hidden = true; stage.classList.remove('uvo-on'); } if (!el.hidden) panel(false); }
+
+  return { bind, only, sync, panel, leave,
+    api:{ unit, hoList, dongs, pick(d, h) { const u = d ? unit(d, h) : null; if (d && !u) return false; pick(u); return true; }, step, only:setOnly, panel, look(a, p) { vo.a = a; vo.p = p; lim(); dirty = true; return [vo.a, vo.p]; },
+      state() { const u = cur(), a = active(); return { unit:u && u.key, type:u && u.type, active:!!a, nature:!!PLAN.nature, tex:texU && texU.key, want:wantKey, fail:failKey, only:vo.on, a:vo.a, p:vo.p, panel:!el.hidden, badge:badge.textContent }; } } };
+})(); } catch (err) { VIEWS = null; console.error(err); }      // 창밖 조망을 만들지 못해도 3D는 그대로 쓴다
+
 // 테스트·확장용 핸들: 옵션이나 가구 데이터가 바뀌면 rebuild()로 형상과 빛을 다시 만든다
 window.__walk = { enter(t) { enterType(t || calc.type); }, landing() { return !landingEl.hidden; }, showLanding, quality() { return QUAL; }, setQuality, cam, walk, orbit, NODE, ROOMS, WALLS, DOORS, WINDOWS, clearLine, route, goRoom, startTour, enterOver, enterWalk,
   rebuild() { rebuildScene(); }, bake() { return BAKE; }, redraw() { dirty = true; }, calc, viewOption, setSheet, PLANS, plan() { return PLAN_NAME; }, pt, toggleDoor, toggleInfDoors, pickDoor, closed() { return Array.from(CLOSED); }, options:OPTION_DATA.options,
@@ -4234,7 +4463,7 @@ window.__walk = { enter(t) { enterType(t || calc.type); }, landing() { return !l
   furn:{ set:furnSet, next:furnNext, clear:furnClearAll, open:setFurn, state() { return FURN; }, sizes() { return { BEDS, SOFAS, TVS }; } },
   menu(v, instant) { if (v !== undefined) dm.set(v, instant); return dm.state(); }, howto(v) { if (v !== undefined) setHowto(v); return !howtoEl.hidden; },
   splashOff() { splashOut(true); }, splash() { return !splashGone; }, mirror(v) { if (v !== undefined) setMirror(v); return calc.mirror; }, rail(v) { if (v) { const b = document.querySelector('#railSel button[data-r="' + v + '"]'); if (b) b.click(); } return calc.rail; },
-  real:REAL && REAL.api,
+  real:REAL && REAL.api, views:VIEWS && VIEWS.api,
   state() { return { mode, auto: auto ? auto.kind : null, trans: !!trans, room: lastRoom }; } };
 
 setTimeout(() => { try { start(); } catch (err) { $('veilText').textContent = '3D 화면을 준비하지 못했어요. 페이지를 새로 고쳐 주세요.'; console.error(err); splashReady(); } }, 30);
